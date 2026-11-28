@@ -1,0 +1,63 @@
+.column {
+  flex: 1;
+  min-width: 0;
+  background: var(--column-bg);
+  border-radius: var(--radius);
+  padding: 14px;
+  min-height: 200px;
+  transition: background 0.15s ease;
+}
+
+.dragOver {
+  background: var(--column-bg-active);
+  outline: 2px dashed var(--brand);
+  outline-offset: -4px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.amber {
+  background: var(--amber);
+}
+
+.brand {
+  background: var(--brand);
+}
+
+.green {
+  background: var(--green);
+}
+
+.count {
+  margin-left: auto;
+  color: var(--ink-faint);
+  font-weight: 600;
+}
+
+.empty {
+  color: var(--ink-faint);
+  font-size: 12.5px;
+  text-align: center;
+  padding: 20px 6px;
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .column {
+    min-height: 0;
+  }
+}

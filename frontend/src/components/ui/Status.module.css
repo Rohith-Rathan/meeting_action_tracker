@@ -1,0 +1,54 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 20px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 26px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    calc(100% - 14px) 52%,
+    calc(100% - 9px) 52%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  min-height: 30px;
+}
+
+.select:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.amber {
+  background-color: var(--amber-tint);
+  color: var(--amber-dark);
+}
+
+.brand {
+  background-color: var(--brand-tint);
+  color: var(--brand-dark);
+}
+
+.green {
+  background-color: var(--green-tint);
+  color: var(--green-dark);
+}
+
+/* Bigger tap targets on phones (US5). */
+@media (max-width: 720px) {
+  .select {
+    min-height: 44px;
+    padding: 8px 30px 8px 14px;
+    font-size: var(--text-sm);
+  }
+}

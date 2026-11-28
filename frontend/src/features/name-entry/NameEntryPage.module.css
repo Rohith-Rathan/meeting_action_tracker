@@ -1,0 +1,136 @@
+.screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(90, 85, 201, 0.16) 0%, rgba(90, 85, 201, 0) 42%),
+    radial-gradient(circle at 88% 14%, rgba(214, 64, 123, 0.14) 0%, rgba(214, 64, 123, 0) 40%),
+    radial-gradient(circle at 90% 88%, rgba(191, 138, 30, 0.14) 0%, rgba(191, 138, 30, 0) 40%),
+    radial-gradient(circle at 8% 86%, rgba(44, 110, 142, 0.12) 0%, rgba(44, 110, 142, 0) 40%),
+    linear-gradient(180deg, #f6f7fb 0%, #eef1f6 100%);
+}
+
+.panel {
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  padding: 44px 40px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.mark {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--brand) 0%, var(--indigo) 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 22px;
+  margin: 0 auto 18px;
+  box-shadow: 0 8px 20px rgba(90, 85, 201, 0.25);
+}
+
+.heading {
+  font-size: var(--text-xl);
+  margin: 0 0 6px;
+}
+
+.sub {
+  color: var(--ink-soft);
+  font-size: 14px;
+  margin: 0 0 28px;
+}
+
+.field {
+  text-align: left;
+  margin-bottom: 18px;
+}
+
+.continue {
+  width: 100%;
+  background: linear-gradient(135deg, var(--brand) 0%, var(--indigo) 100%);
+}
+
+.note {
+  color: var(--ink-faint);
+  font-size: var(--text-xs);
+  margin: 20px 0 0;
+}
+
+.quickRow {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.quickChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 20px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+}
+
+.dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: #fff;
+}
+
+.indigo {
+  background: var(--indigo-tint);
+  color: var(--indigo-dark);
+}
+
+.indigo .dot {
+  background: var(--indigo);
+}
+
+.rose {
+  background: var(--rose-tint);
+  color: var(--rose-dark);
+}
+
+.rose .dot {
+  background: var(--rose);
+}
+
+.gold {
+  background: var(--gold-tint);
+  color: var(--gold-dark);
+}
+
+.gold .dot {
+  background: var(--gold);
+}
+
+.hint {
+  color: var(--ink-faint);
+  font-size: var(--text-xs);
+  margin: 14px 0 0;
+}
+
+@media (max-width: 720px) {
+  .panel {
+    padding: 32px 22px;
+  }
+}

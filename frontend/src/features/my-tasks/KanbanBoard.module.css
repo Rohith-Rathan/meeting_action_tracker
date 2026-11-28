@@ -1,0 +1,14 @@
+.board {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+/* Mobile: columns stack vertically (FR-039, US5). */
+@media (max-width: 720px) {
+  .board {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+}

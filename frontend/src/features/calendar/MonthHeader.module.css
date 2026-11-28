@@ -1,0 +1,63 @@
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.sub {
+  color: var(--ink-soft);
+  font-size: 14px;
+  margin: 0;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.monthNav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.month {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  min-width: 150px;
+  text-align: center;
+}
+
+.arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+
+.arrow:hover {
+  background: var(--brand-tint);
+  color: var(--brand-dark);
+}
+
+@media (max-width: 720px) {
+  .controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .month {
+    min-width: 0;
+    font-size: 15px;
+  }
+}

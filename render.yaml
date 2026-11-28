@@ -1,0 +1,25 @@
+# Render blueprint for the Meeting Action Tracker backend.
+# Exactly ONE instance with ONE Uvicorn worker: all shared data lives in this process's memory,
+# so a second instance or worker would see different data. Data is lost on restart (accepted).
+services:
+  - type: web
+    name: meeting-action-tracker-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    numInstances: 1
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      # Comma-separated exact origins, e.g. https://your-app.vercel.app,http://localhost:5173
+      - key: CORS_ORIGINS
+        sync: false
+      # Optional regex for Vercel preview URLs, e.g. ^https://your-app-[a-z0-9-]+\.vercel\.app$
+      - key: CORS_ORIGIN_REGEX
+        sync: false
+      - key: SEED_DEMO_DATA
+        value: "false"

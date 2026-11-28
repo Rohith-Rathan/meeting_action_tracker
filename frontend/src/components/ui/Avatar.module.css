@@ -1,0 +1,36 @@
+.avatar {
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+  border: 2px solid #fff;
+}
+
+.md {
+  width: 32px;
+  height: 32px;
+  font-size: 13px;
+}
+
+.sm {
+  width: 26px;
+  height: 26px;
+  font-size: 11px;
+}
+
+.indigo {
+  background: var(--indigo-tint);
+  color: var(--indigo-dark);
+}
+
+.rose {
+  background: var(--rose-tint);
+  color: var(--rose-dark);
+}
+
+.gold {
+  background: var(--gold-tint);
+  color: var(--gold-dark);
+}

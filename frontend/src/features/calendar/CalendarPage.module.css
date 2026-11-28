@@ -1,0 +1,5 @@
+.summary {
+  color: var(--ink-faint);
+  font-size: var(--text-sm);
+  margin: 14px 2px 0;
+}

@@ -33,23 +33,23 @@ and tested on its own.
 
 **Purpose**: Create the two independent applications and their tooling (Principle I)
 
-- [ ] T001 Create the backend package skeleton:
+- [X] T001 Create the backend package skeleton:
   - empty `__init__.py` files in `backend/app/`, `backend/app/api/`, `backend/app/api/routes/`,
     `backend/app/services/`, `backend/app/models/`, `backend/app/schemas/`, and
     `backend/app/store/`;
   - test folders `backend/tests/unit/`, `backend/tests/api/`, `backend/tests/integration/`, and
     `backend/tests/e2e/`, each with an `__init__.py`.
-- [ ] T002 [P] Create the backend dependency files:
+- [X] T002 [P] Create the backend dependency files:
   - `backend/requirements.txt`: fastapi>=0.115, uvicorn[standard], pydantic>=2.
   - `backend/requirements-dev.txt`: `-r requirements.txt`, pytest, httpx, ruff.
-- [ ] T003 [P] Create `backend/pyproject.toml` with:
+- [X] T003 [P] Create `backend/pyproject.toml` with:
   - ruff settings: line-length 100, target py311, lint rules E, F, I, B, UP, ANN. The `ANN`
     rules enforce Principle X's type hints on public functions. Ignore `ANN` under `tests/`
     via `per-file-ignores`.
   - pytest settings: `testpaths = ["tests"]`, `pythonpath = ["."]`.
-- [ ] T004 [P] Create `backend/.env.example` documenting `CORS_ORIGINS=http://localhost:5173`,
+- [X] T004 [P] Create `backend/.env.example` documenting `CORS_ORIGINS=http://localhost:5173`,
   `CORS_ORIGIN_REGEX=`, and `SEED_DEMO_DATA=false` (research R14, R16).
-- [ ] T005 Scaffold the Vite + React 18 JavaScript app in `frontend/` (`package.json`,
+- [X] T005 Scaffold the Vite + React 18 JavaScript app in `frontend/` (`package.json`,
   `index.html`, `src/main.jsx`, `vite.config.js`):
   - Add the dependency `react-router-dom@6`.
   - Add the dev dependencies vitest, jsdom, @testing-library/react,
@@ -57,16 +57,16 @@ and tested on its own.
     eslint-plugin-react-hooks, and prettier.
   - Configure Vitest in `vite.config.js` with `environment: 'jsdom'`, `globals: true`, and the
     setup file `src/setupTests.js`, which imports jest-dom.
-- [ ] T006 [P] Configure frontend linting and formatting:
+- [X] T006 [P] Configure frontend linting and formatting:
   - `frontend/eslint.config.js` (flat config with react and react-hooks plugins). Set
     `react/no-danger` to `error`, so `dangerouslySetInnerHTML` can't be used (FR-041,
     Principle IV);
   - `frontend/.prettierrc`;
   - npm scripts `lint`, `format`, `format:check`, and `test` in `frontend/package.json`.
-- [ ] T007 [P] Create `frontend/.env.example` with `VITE_API_BASE_URL=http://localhost:8000`.
+- [X] T007 [P] Create `frontend/.env.example` with `VITE_API_BASE_URL=http://localhost:8000`.
   Create `frontend/vercel.json` with a rewrite that sends all non-file paths to `/index.html`
   (research R14).
-- [ ] T008 [P] Create the root `.gitignore`. It covers `.venv/`, `__pycache__/`,
+- [X] T008 [P] Create the root `.gitignore`. It covers `.venv/`, `__pycache__/`,
   `.pytest_cache/`, `.ruff_cache/`, `node_modules/`, `dist/`, `.env`, and `.env.local`.
 
 ---
@@ -80,14 +80,14 @@ shell that every story uses
 
 ### Backend core
 
-- [ ] T009 [P] Implement `normalize_name()` and `clean_display_name()` in
+- [X] T009 [P] Implement `normalize_name()` and `clean_display_name()` in
   `backend/app/models/names.py`:
   - `clean_display_name()` produces `data-model.md` Person.display_name: trim and collapse
     internal whitespace.
   - `normalize_name()` produces `data-model.md` Person.key: the cleaned name passed through
     `casefold()` (research R2).
   - This is the single name implementation for the whole backend (Principle VI).
-- [ ] T010 [P] Define the domain types in `backend/app/models/domain.py`. These are frozen
+- [X] T010 [P] Define the domain types in `backend/app/models/domain.py`. These are frozen
   dataclasses or Pydantic models with no FastAPI imports:
   - `Person` (`data-model.md` Person.display_name, Person.key);
   - `TaskStatus` StrEnum (`data-model.md` TaskStatus: `todo`, `in_progress`, `completed`);
@@ -96,10 +96,10 @@ shell that every story uses
     MeetingRecord.created_at);
   - `TaskRecord` (`data-model.md` TaskRecord.id, TaskRecord.meeting_id, TaskRecord.title,
     TaskRecord.assignee, TaskRecord.status, TaskRecord.created_at, TaskRecord.updated_at).
-- [ ] T011 [P] Implement the domain exceptions in `backend/app/services/exceptions.py`:
+- [X] T011 [P] Implement the domain exceptions in `backend/app/services/exceptions.py`:
   `DomainError(code, message, details)` with the subclasses `InvalidPerson`, `NotFound`,
   `Forbidden`, and `ValidationFailed` (research R7). No FastAPI imports.
-- [ ] T012 Implement `InMemoryStore` in `backend/app/store/memory_store.py` (depends on T010):
+- [X] T012 Implement `InMemoryStore` in `backend/app/store/memory_store.py` (depends on T010):
   - a `threading.RLock`, plus the `_meetings`, `_tasks`, and `_task_ids_by_meeting` dicts;
   - `transaction()` as a context manager;
   - `next_meeting_id()` / `next_task_id()`, which issue `data-model.md` MeetingRecord.id and
@@ -108,58 +108,58 @@ shell that every story uses
     `delete_task`, `list_tasks_for_meeting`, and `list_tasks`. Every one of these returns copies
     (research R6).
   - `reset()`.
-- [ ] T013 [P] Create `ErrorResponse` (with error code, message, and optional details) and
+- [X] T013 [P] Create `ErrorResponse` (with error code, message, and optional details) and
   `HealthOut` in `backend/app/schemas/common.py`, following `contracts/rest-api.md`.
-- [ ] T014 [P] Implement settings in `backend/app/config.py`. They read `CORS_ORIGINS`
+- [X] T014 [P] Implement settings in `backend/app/config.py`. They read `CORS_ORIGINS`
   (comma-separated, defaulting to `http://localhost:5173`), `CORS_ORIGIN_REGEX` (optional), and
   `SEED_DEMO_DATA` (boolean, default false) from the environment once.
-- [ ] T015 Implement the exception handlers in `backend/app/api/errors.py`:
+- [X] T015 Implement the exception handlers in `backend/app/api/errors.py`:
   - `DomainError` subclasses map to 400, 404, 403, and 422 with the `ErrorResponse` body.
   - `RequestValidationError` maps to 422 `VALIDATION_ERROR`, with `details` built from the
     Pydantic errors.
   - `StarletteHTTPException` maps into the same error shape.
   - Any other exception returns 500 `INTERNAL_ERROR` and is logged with method and path only.
-- [ ] T016 Implement `backend/app/api/deps.py`:
+- [X] T016 Implement `backend/app/api/deps.py`:
   - `get_store()`, which reads `request.app.state.store`.
   - `get_current_person()`, which reads the `X-Person-Name` header, URI-decodes it
     (`urllib.parse.unquote`), and builds the `Person` with the names helpers. It enforces rule
     B1 for `data-model.md` Person.display_name. If the name is missing, blank, or too long, it
     raises `InvalidPerson` with code `INVALID_PERSON_NAME` (research R1).
-- [ ] T017 [P] Implement `GET /health`, returning `HealthOut`, in
+- [X] T017 [P] Implement `GET /health`, returning `HealthOut`, in
   `backend/app/api/routes/health.py`. It needs no person header and takes no store lock.
-- [ ] T018 Implement `create_app(store: InMemoryStore | None = None)` in `backend/app/main.py`:
+- [X] T018 Implement `create_app(store: InMemoryStore | None = None)` in `backend/app/main.py`:
   - attach the store to `app.state.store`;
   - add `CORSMiddleware` using the config values: allowed methods GET, POST, PATCH, PUT, DELETE,
     OPTIONS; allowed headers Content-Type and X-Person-Name; no credentials;
   - register the error handlers;
   - include the health router;
   - expose a module-level `app = create_app()`.
-- [ ] T019 Create `backend/tests/conftest.py` with:
+- [X] T019 Create `backend/tests/conftest.py` with:
   - a `store` fixture that returns a fresh `InMemoryStore`;
   - a `client` fixture that builds `TestClient(create_app(store=store))`;
   - an `as_person(name)` helper that builds an `X-Person-Name` header with URI encoding.
-- [ ] T020 [P] Write unit tests in `backend/tests/unit/test_names.py` for trim, internal
+- [X] T020 [P] Write unit tests in `backend/tests/unit/test_names.py` for trim, internal
   whitespace collapse, `casefold` equality ("rahul" == " Rahul "), and non-ASCII names.
-- [ ] T021 [P] Write unit tests in `backend/tests/unit/test_memory_store.py` for:
+- [X] T021 [P] Write unit tests in `backend/tests/unit/test_memory_store.py` for:
   - sequential `M001`/`T001` IDs;
   - IDs never reused after delete;
   - returned copies not mutating the store;
   - `reset()` clearing data and counters.
-- [ ] T022 [P] Write API tests in `backend/tests/api/test_health_and_cors.py`:
+- [X] T022 [P] Write API tests in `backend/tests/api/test_health_and_cors.py`:
   - `GET /health` returns 200 `{"status":"ok"}`;
   - a CORS preflight from an allowed origin is echoed back;
   - a preflight from a disallowed origin gets no `Access-Control-Allow-Origin` header.
 
 ### Frontend core
 
-- [ ] T023 [P] Create `frontend/src/styles/tokens.css` and `frontend/src/styles/global.css`:
+- [X] T023 [P] Create `frontend/src/styles/tokens.css` and `frontend/src/styles/global.css`:
   - copy the mockup's `:root` variables (colors, radius, shadow) into `tokens.css`;
   - put the base resets, typography scale, body background, visible focus outlines, and the
     720 px breakpoint custom media comment in `global.css`;
   - import both in `src/main.jsx` (research R13).
-- [ ] T024 [P] Create `frontend/src/config.js`, which exports `API_BASE_URL` from
+- [X] T024 [P] Create `frontend/src/config.js`, which exports `API_BASE_URL` from
   `import.meta.env.VITE_API_BASE_URL` and strips any trailing slash.
-- [ ] T025 Implement `frontend/src/services/apiClient.js`:
+- [X] T025 Implement `frontend/src/services/apiClient.js`:
   - `request(method, path, { body, query })` prefixes `API_BASE_URL`, sends JSON, and adds
     `X-Person-Name: encodeURIComponent(name)` from a registered `getPersonName()` getter.
   - It also exports `setPersonNameGetter()`.
@@ -168,55 +168,55 @@ shell that every story uses
   - Network failures and timeouts become `ApiError` with code `NETWORK`.
   - A 204 response returns null.
   - This module is the only place that calls `fetch` (Principle IV).
-- [ ] T026 [P] Implement `frontend/src/context/PersonContext.jsx`:
+- [X] T026 [P] Implement `frontend/src/context/PersonContext.jsx`:
   - a `PersonProvider` and `usePerson()` hook exposing `{ personName, setPerson, clearPerson }`;
   - the name is mirrored to `sessionStorage` under the key `mat.personName`, which is the only
     browser storage the app uses (research R10);
   - the provider registers the getter with `apiClient`.
-- [ ] T027 [P] Implement `useApiResource(fetcher, deps)` in
+- [X] T027 [P] Implement `useApiResource(fetcher, deps)` in
   `frontend/src/hooks/useApiResource.js`:
   - it returns `{ data, loading, error, reload, slow }`;
   - it fetches on mount and whenever `deps` change;
   - `slow` becomes true after 5 s of loading (research R14);
   - it ignores stale responses after unmount or deps change.
-- [ ] T028 [P] Create `frontend/src/constants/taskStatus.js`. It exports `TASK_STATUSES` in
+- [X] T028 [P] Create `frontend/src/constants/taskStatus.js`. It exports `TASK_STATUSES` in
   column order, mapping each code (`data-model.md` TaskStatus) to its label and color tokens:
   `todo` → "To Do"/amber, `in_progress` → "In Progress"/brand, `completed` → "Completed"/green
   (research R3).
-- [ ] T029 [P] Implement the date and color utilities:
+- [X] T029 [P] Implement the date and color utilities:
   - `frontend/src/utils/dates.js`: `toIsoDate`, `parseIsoDate`, `monthRange(year, month)`,
     `formatLongDate`, and `formatMonthTitle`, using `Intl.DateTimeFormat` with no time zone
     shifts (research R8);
   - `frontend/src/utils/personColor.js`: `personColor(name)`, the mockup's hash mapped to the
     indigo, rose, and gold classes.
-- [ ] T030 [P] Build the shared UI primitives in `frontend/src/components/ui/`, each with a
+- [X] T030 [P] Build the shared UI primitives in `frontend/src/components/ui/`, each with a
   co-located `.module.css`: `Button.jsx` (primary, ghost, small), `Card.jsx`, `Modal.jsx` (focus
   trap, Esc to close, `aria-modal`), `ConfirmDialog.jsx`, `Avatar.jsx`, and `AvatarStack.jsx`.
-- [ ] T031 [P] Build the view-state primitives in `frontend/src/components/ui/`:
+- [X] T031 [P] Build the view-state primitives in `frontend/src/components/ui/`:
   - `LoadingState.jsx`, which shows "Waking up the server…" when `slow` is true;
   - `EmptyState.jsx`;
   - `ErrorState.jsx`, which shows the `ApiError` message and a Retry button;
   - `Toast.jsx`, a `ToastProvider` plus a `useToast` hook.
-- [ ] T032 Build the layout in `frontend/src/components/layout/`:
+- [X] T032 Build the layout in `frontend/src/components/layout/`:
   - `AppShell.jsx`;
   - `TopBar.jsx`, with the brand, the current person's avatar and name, and "Not you? Switch",
     which clears the person and navigates to `/`;
   - `NavLinks.jsx`, with exactly Calendar, My Tasks, and Previous Meetings (FR-037);
   - `BottomNav.jsx`, which uses the same three items;
   - `RequirePerson.jsx`, which redirects to `/` and remembers the requested path.
-- [ ] T033 Implement `frontend/src/App.jsx` and finish `frontend/src/main.jsx`:
+- [X] T033 Implement `frontend/src/App.jsx` and finish `frontend/src/main.jsx`:
   - `main.jsx` wraps the app in `PersonProvider`, `ToastProvider`, and `BrowserRouter`.
   - `App.jsx` declares the routes from `contracts/ui-routes.md`. The app routes sit inside
     `RequirePerson` + `AppShell` and use placeholder page components for now. Unknown paths
     redirect.
-- [ ] T034 [P] Write tests in `frontend/src/services/apiClient.test.js` (mocked `fetch`) for:
+- [X] T034 [P] Write tests in `frontend/src/services/apiClient.test.js` (mocked `fetch`) for:
   - base URL joining;
   - JSON body handling;
   - the encoded `X-Person-Name` header, for example "Zoë";
   - `ErrorResponse` → `ApiError` mapping;
   - network failure → `NETWORK`;
   - 204 → null.
-- [ ] T035 [P] Write tests in `frontend/src/components/layout/RequirePerson.test.jsx`: with no
+- [X] T035 [P] Write tests in `frontend/src/components/layout/RequirePerson.test.jsx`: with no
   person it redirects to `/`; with a person it renders its children.
 
 **Checkpoint**: The backend serves `/health` with CORS and the error shape. The frontend shell
@@ -237,11 +237,11 @@ FR-031–FR-036).
 
 ### Tests for User Story 1 ⚠️ (write first, confirm they fail)
 
-- [ ] T036 [P] [US1] Write API tests for `GET /api/me` in `backend/tests/api/test_me.py`:
+- [X] T036 [P] [US1] Write API tests for `GET /api/me` in `backend/tests/api/test_me.py`:
   - 200 with `PersonOut` and a normalized key;
   - 400 `INVALID_PERSON_NAME` when the header is missing, blank, or longer than 50 chars;
   - a URI-encoded non-ASCII name round-trips correctly.
-- [ ] T037 [P] [US1] Write API tests for meetings in `backend/tests/api/test_meetings.py`.
+- [X] T037 [P] [US1] Write API tests for meetings in `backend/tests/api/test_meetings.py`.
   `POST /api/meetings` must return:
   - 201 with `MeetingDetail` and a `Location` header;
   - the caller as `created_by`;
@@ -259,26 +259,26 @@ FR-031–FR-036).
   - stay visible to a creator who removed themselves from the attendees.
 
   Every error must match the `ErrorResponse` shape.
-- [ ] T038 [P] [US1] Write unit tests in `backend/tests/unit/test_meeting_service.py` for create,
+- [X] T038 [P] [US1] Write unit tests in `backend/tests/unit/test_meeting_service.py` for create,
   the visibility rule B4, the range filter, the sort (date descending, then `created_at`
   descending), and that `task_count` starts at 0.
-- [ ] T039 [P] [US1] Write a multi-client integration test in
+- [X] T039 [P] [US1] Write a multi-client integration test in
   `backend/tests/integration/test_shared_visibility.py`:
   - Sheba creates a meeting with Rahul and John.
   - Rahul's and John's calendar queries both include it.
   - Priya's does not, and her `GET` of the meeting returns 404.
 
   All of this runs against one app instance.
-- [ ] T040 [P] [US1] Write unit tests in `frontend/src/utils/calendarGrid.test.js`. The month
+- [X] T040 [P] [US1] Write unit tests in `frontend/src/utils/calendarGrid.test.js`. The month
   grid must be 6×7 and Sunday-first, mark days outside the month with `outside: true`, and be
   correct for September 2026 (starts on a Tuesday) and for February in a leap year.
-- [ ] T041 [P] [US1] Write component tests in
+- [X] T041 [P] [US1] Write component tests in
   `frontend/src/features/name-entry/NameEntryPage.test.jsx`:
   - an empty or whitespace-only name shows a required message and doesn't navigate;
   - a valid name calls `getMe`, stores the person, and navigates to the remembered path or
     `/calendar`;
   - the "No password needed" text is present.
-- [ ] T042 [P] [US1] Write component tests in
+- [X] T042 [P] [US1] Write component tests in
   `frontend/src/features/calendar/CreateMeetingModal.test.jsx`:
   - the date is pre-filled and the current person is pre-added;
   - adding a duplicate name ignores it, regardless of case;
@@ -289,21 +289,21 @@ FR-031–FR-036).
 
 ### Implementation for User Story 1
 
-- [ ] T043 [P] [US1] Create the meeting schemas in `backend/app/schemas/meeting.py`:
+- [X] T043 [P] [US1] Create the meeting schemas in `backend/app/schemas/meeting.py`:
   - `MeetingCreate`, which validates `data-model.md` MeetingRecord.title,
     MeetingRecord.date, and MeetingRecord.attendees. Each attendee entry is validated per
     Person.display_name, and the model uses `extra="forbid"`.
   - `MeetingSummary` and `MeetingDetail`, following `contracts/rest-api.md`.
-- [ ] T044 [P] [US1] Create `TaskOut` in `backend/app/schemas/task.py`, following
+- [X] T044 [P] [US1] Create `TaskOut` in `backend/app/schemas/task.py`, following
   `contracts/rest-api.md`. `MeetingDetail.tasks` embeds it, and it includes
   `can_update_status`.
-- [ ] T045 [US1] Implement the mappers in `backend/app/schemas/mappers.py` (depends on T043,
+- [X] T045 [US1] Implement the mappers in `backend/app/schemas/mappers.py` (depends on T043,
   T044):
   - `to_meeting_summary(meeting, task_count, viewer)`;
   - `to_meeting_detail(meeting, tasks, viewer)`, which sets `is_creator` and
     `can_manage_tasks` by comparing keys;
   - `to_task_out(task, viewer)`, which sets `can_update_status`.
-- [ ] T046 [US1] Implement `MeetingService` in `backend/app/services/meeting_service.py`:
+- [X] T046 [US1] Implement `MeetingService` in `backend/app/services/meeting_service.py`:
   - `create(person, title, date, attendees)` cleans and de-duplicates attendees by
     `data-model.md` Person.key (rule B3) and sets MeetingRecord.created_by to the caller.
   - `is_visible(meeting, person)` applies rule B4.
@@ -312,10 +312,10 @@ FR-031–FR-036).
   - `get_visible(person, meeting_id)` raises `NotFound("MEETING_NOT_FOUND")` when the meeting
     is missing or hidden.
   - Every method runs inside `store.transaction()`.
-- [ ] T047 [US1] Add a `get_meeting_service` provider to `backend/app/api/deps.py`.
-- [ ] T048 [P] [US1] Implement `GET /api/me` in `backend/app/api/routes/people.py`. It returns
+- [X] T047 [US1] Add a `get_meeting_service` provider to `backend/app/api/deps.py`.
+- [X] T048 [P] [US1] Implement `GET /api/me` in `backend/app/api/routes/people.py`. It returns
   `PersonOut` (create `backend/app/schemas/person.py` for it).
-- [ ] T049 [US1] Implement the meeting routes in `backend/app/api/routes/meetings.py`:
+- [X] T049 [US1] Implement the meeting routes in `backend/app/api/routes/meetings.py`:
   - `GET /api/meetings`, with optional `from`/`to` date query parameters (use
     `alias="from"`);
   - `POST /api/meetings`, which returns 201 with a `Location` header;
@@ -323,32 +323,32 @@ FR-031–FR-036).
 
   Handlers are sync `def` with no business logic. Include the people and meetings routers in
   `backend/app/main.py`.
-- [ ] T050 [P] [US1] Implement `frontend/src/services/peopleApi.js` (`getMe()`) and
+- [X] T050 [P] [US1] Implement `frontend/src/services/peopleApi.js` (`getMe()`) and
   `frontend/src/services/meetingsApi.js` (`listMeetings({ from, to })`,
   `createMeeting(payload)`, `getMeeting(id)`). Add tests in
   `frontend/src/services/meetingsApi.test.js` and `frontend/src/services/peopleApi.test.js`
   that check paths, query strings, bodies, and `ApiError` propagation. Every API service module
   must be tested (Principle IX).
-- [ ] T051 [P] [US1] Implement `buildMonthGrid(year, month)` in
+- [X] T051 [P] [US1] Implement `buildMonthGrid(year, month)` in
   `frontend/src/utils/calendarGrid.js` (research R11).
-- [ ] T052 [P] [US1] Build `NameEntryPage.jsx` and `NameEntryPage.module.css` in
+- [X] T052 [P] [US1] Build `NameEntryPage.jsx` and `NameEntryPage.module.css` in
   `frontend/src/features/name-entry/`, following mockup Screen 1:
   - the gradient background, logo mark, name field (`maxLength` 50), and Continue button
     (Enter submits);
   - the "No password needed…" note (FR-001);
   - quick-pick chips for Sheba, Rahul, and John;
   - Continue calls `getMe()` before calling `setPerson`.
-- [ ] T053 [P] [US1] Build `NameTagInput.jsx` and `NameTagInput.module.css` in
+- [X] T053 [P] [US1] Build `NameTagInput.jsx` and `NameTagInput.module.css` in
   `frontend/src/components/ui/`. They provide add-on-Enter, an Add button, removable tags with ×
   and accessible labels, and case- and space-insensitive de-duplication on the client.
-- [ ] T054 [US1] Build `CreateMeetingModal.jsx` and its `.module.css` in
+- [X] T054 [US1] Build `CreateMeetingModal.jsx` and its `.module.css` in
   `frontend/src/features/calendar/`:
   - a title input (`maxLength` 120), a native `<input type="date">`, and a `NameTagInput`
     pre-seeded with the current person;
   - Cancel and Create buttons;
   - server 422 `details` mapped onto the matching fields;
   - on success, navigate to `/meetings/{id}` (FR-010, FR-014, FR-015).
-- [ ] T055 [US1] Build the calendar components in `frontend/src/features/calendar/`, each with a
+- [X] T055 [US1] Build the calendar components in `frontend/src/features/calendar/`, each with a
   `.module.css`:
   - `MonthHeader.jsx`: month title, previous/next buttons, and "+ New Meeting";
   - `MonthGrid.jsx`: the SUN–SAT header and today's highlight;
@@ -356,19 +356,19 @@ FR-031–FR-036).
     date;
   - `MeetingPill.jsx`: colored with `personColor(created_by)`, opens the meeting;
   - `DayOverflowPopover.jsx`: lists every meeting on that day.
-- [ ] T056 [US1] Build `CalendarPage.jsx` in `frontend/src/features/calendar/`:
+- [X] T056 [US1] Build `CalendarPage.jsx` in `frontend/src/features/calendar/`:
   - read `?month=YYYY-MM` (defaulting to the current month);
   - fetch `listMeetings(monthRange)` with `useApiResource` and group the meetings by ISO date;
   - render loading, error, and empty-calendar states;
   - host `CreateMeetingModal` (FR-007–FR-011).
-- [ ] T057 [US1] Build `MeetingDetailsPage.jsx` and `MeetingHeader.jsx` (with `.module.css`) in
+- [X] T057 [US1] Build `MeetingDetailsPage.jsx` and `MeetingHeader.jsx` (with `.module.css`) in
   `frontend/src/features/meetings/`:
   - a back link to the Calendar;
   - the title, formatted date, task-count chip, and an `AvatarStack` with the attendee names;
   - a read-only task list placeholder, which renders `tasks` with their assignee and status
     label;
   - the "This meeting doesn't exist or isn't shared with you" state on 404 (FR-016, FR-031).
-- [ ] T058 [US1] Wire `NameEntryPage`, `CalendarPage`, and `MeetingDetailsPage` into the routes
+- [X] T058 [US1] Wire `NameEntryPage`, `CalendarPage`, and `MeetingDetailsPage` into the routes
   in `frontend/src/App.jsx`, replacing the placeholders.
 
 **Checkpoint**: US1 works end to end. Meetings are created, shared, hidden from non-attendees,
@@ -389,7 +389,7 @@ attendees. Everyone else who can see the meeting gets a read-only view (FR-016�
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T059 [P] [US2] Write API tests in `backend/tests/api/test_tasks_manage.py`.
+- [X] T059 [P] [US2] Write API tests in `backend/tests/api/test_tasks_manage.py`.
 
   `POST /api/meetings/{id}/tasks` must return:
   - 201 with `status=todo`, a `T###` ID, and `meeting_id` set;
@@ -408,9 +408,9 @@ attendees. Everyone else who can see the meeting gets a read-only view (FR-016�
 
   `DELETE /api/tasks/{id}` must return 204, and a later `GET` of the meeting must no longer
   list the task. A delete by a non-creator returns 403.
-- [ ] T060 [P] [US2] Write unit tests in `backend/tests/unit/test_task_service_manage.py` for
+- [X] T060 [P] [US2] Write unit tests in `backend/tests/unit/test_task_service_manage.py` for
   rules B5–B8, B12, and B13, and for the order of checks: 404, then 403, then 422.
-- [ ] T061 [P] [US2] Write component tests in `frontend/src/features/meetings/TaskForm.test.jsx`:
+- [X] T061 [P] [US2] Write component tests in `frontend/src/features/meetings/TaskForm.test.jsx`:
   - the assignee `<select>` lists only attendees;
   - a blank title shows a hint;
   - submit calls `createTask`;
@@ -418,12 +418,12 @@ attendees. Everyone else who can see the meeting gets a read-only view (FR-016�
 
 ### Implementation for User Story 2
 
-- [ ] T062 [P] [US2] Add `TaskCreate` and `TaskUpdate` to `backend/app/schemas/task.py`:
+- [X] T062 [P] [US2] Add `TaskCreate` and `TaskUpdate` to `backend/app/schemas/task.py`:
   - `TaskCreate` validates `data-model.md` TaskRecord.title and TaskRecord.assignee, using
     `extra="forbid"`.
   - `TaskUpdate` has both fields optional and requires at least one of them (rule B12),
     using `extra="forbid"`.
-- [ ] T063 [US2] Implement `TaskService` in `backend/app/services/task_service.py`:
+- [X] T063 [US2] Implement `TaskService` in `backend/app/services/task_service.py`:
   - `create(person, meeting_id, title, assignee)`:
     - visibility check (404, rule B13);
     - creator check (403 `NOT_MEETING_CREATOR`, rule B5);
@@ -436,29 +436,29 @@ attendees. Everyone else who can see the meeting gets a read-only view (FR-016�
   - `delete(person, task_id)`, which also removes the task from the meeting index.
 
   Each use case runs in a single `store.transaction()` (research R6).
-- [ ] T064 [US2] Add a `get_task_service` provider to `backend/app/api/deps.py`. Make
+- [X] T064 [US2] Add a `get_task_service` provider to `backend/app/api/deps.py`. Make
   `MeetingService.get_visible` return the meeting's tasks, ordered by `created_at`, so the
   detail view can map them.
-- [ ] T065 [US2] Implement the task routes in `backend/app/api/routes/tasks.py`:
+- [X] T065 [US2] Implement the task routes in `backend/app/api/routes/tasks.py`:
   `POST /api/meetings/{meeting_id}/tasks` (201 `TaskOut`), `PATCH /api/tasks/{task_id}`
   (200 `TaskOut`), and `DELETE /api/tasks/{task_id}` (204). Include the router in
   `backend/app/main.py`.
-- [ ] T066 [P] [US2] Implement `createTask(meetingId, payload)`, `updateTask(taskId, payload)`,
+- [X] T066 [P] [US2] Implement `createTask(meetingId, payload)`, `updateTask(taskId, payload)`,
   and `deleteTask(taskId)` in `frontend/src/services/tasksApi.js`, with tests in
   `frontend/src/services/tasksApi.test.js`.
-- [ ] T067 [P] [US2] Build `TaskForm.jsx` and its `.module.css` in
+- [X] T067 [P] [US2] Build `TaskForm.jsx` and its `.module.css` in
   `frontend/src/features/meetings/`:
   - a title input (`maxLength` 120) and an assignee `<select>` limited to attendees;
   - add and edit modes;
   - server 422 `details` shown inline;
   - "add at least one attendee" messaging when the attendee list is empty.
-- [ ] T068 [US2] Build `TaskList.jsx` and `TaskRow.jsx` (with `.module.css`) in
+- [X] T068 [US2] Build `TaskList.jsx` and `TaskRow.jsx` (with `.module.css`) in
   `frontend/src/features/meetings/`:
   - each row shows the title, "Assigned to X", and a read-only status label;
   - when `can_manage_tasks` is true, rows also show Edit (inline `TaskForm`) and Delete
     (`ConfirmDialog`) controls;
   - empty state: "No tasks yet."
-- [ ] T069 [US2] Integrate task management into `MeetingDetailsPage.jsx` in
+- [X] T069 [US2] Integrate task management into `MeetingDetailsPage.jsx` in
   `frontend/src/features/meetings/`:
   - "+ Add Task" toggles `TaskForm`, shown only when `can_manage_tasks` is true (FR-022);
   - reload from the backend after each create, update, or delete (Principle II);
@@ -486,7 +486,7 @@ rollback on failure (FR-023–FR-028).
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T070 [P] [US3] Write API tests in `backend/tests/api/test_task_status.py` for
+- [X] T070 [P] [US3] Write API tests in `backend/tests/api/test_task_status.py` for
   `PUT /api/tasks/{id}/status`:
   - 200 for the assignee, for every transition including backwards ones;
   - setting the same status again is idempotent (200);
@@ -501,18 +501,18 @@ rollback on failure (FR-023–FR-028).
     then 403);
   - `list_for_person`: rule B11, key-based matching, the included meeting title and date, and
     the ordering.
-- [ ] T071 [P] [US3] Write API tests in `backend/tests/api/test_my_tasks.py` for
+- [X] T071 [P] [US3] Write API tests in `backend/tests/api/test_my_tasks.py` for
   `GET /api/me/tasks`:
   - it returns only the caller's tasks across several meetings, matched regardless of case or
     surrounding spaces;
   - it includes `meeting_title` and `meeting_date`;
   - it is ordered by `meeting_date` ascending, then `created_at`;
   - it returns an empty list for a person with no tasks.
-- [ ] T072 [P] [US3] Write the BRD §19 end-to-end test in
+- [X] T072 [P] [US3] Write the BRD §19 end-to-end test in
   `backend/tests/e2e/test_brd_scenario.py`. It follows the exact sequence in
   `contracts/rest-api.md` "Example: BRD §19 sequence", including Sheba's 403 and Priya's 404.
   This test is a release gate.
-- [ ] T073 [P] [US3] Write component tests in
+- [X] T073 [P] [US3] Write component tests in
   `frontend/src/features/my-tasks/MyTasksPage.test.jsx`:
   - tasks render in the correct columns;
   - empty columns show "No tasks";
@@ -523,31 +523,31 @@ rollback on failure (FR-023–FR-028).
 
 ### Implementation for User Story 3
 
-- [ ] T074 [P] [US3] Add `TaskStatusUpdate` (validates `data-model.md` TaskRecord.status) and
+- [X] T074 [P] [US3] Add `TaskStatusUpdate` (validates `data-model.md` TaskRecord.status) and
   `MyTaskItem` (following `contracts/rest-api.md`) to `backend/app/schemas/task.py`.
-- [ ] T075 [US3] Add two methods to `TaskService` in `backend/app/services/task_service.py`:
+- [X] T075 [US3] Add two methods to `TaskService` in `backend/app/services/task_service.py`:
   - `set_status(person, task_id, status)`: visibility (404), then assignee check by
     `data-model.md` Person.key (403 `NOT_TASK_ASSIGNEE`, rule B9). Any transition is allowed,
     per the state-transitions section of `data-model.md`. It updates `updated_at`.
   - `list_for_person(person)`: rule B11, returning MyTaskItem data with the meeting title and
     date in the order above.
-- [ ] T076 [US3] Implement `PUT /api/tasks/{task_id}/status` in
+- [X] T076 [US3] Implement `PUT /api/tasks/{task_id}/status` in
   `backend/app/api/routes/tasks.py`, and `GET /api/me/tasks` in
   `backend/app/api/routes/my_tasks.py`. Include the `my_tasks` router in `backend/app/main.py`.
-- [ ] T077 [P] [US3] Add `setTaskStatus(taskId, status)` and `listMyTasks()` to
+- [X] T077 [P] [US3] Add `setTaskStatus(taskId, status)` and `listMyTasks()` to
   `frontend/src/services/tasksApi.js`, and extend `frontend/src/services/tasksApi.test.js` to
   cover them.
-- [ ] T078 [P] [US3] Build `StatusChip.jsx` (a read-only colored chip) and `StatusSelect.jsx` (a
+- [X] T078 [P] [US3] Build `StatusChip.jsx` (a read-only colored chip) and `StatusSelect.jsx` (a
   native `<select>` styled as a chip, with an accessible label like "Status for <task>") in
   `frontend/src/components/ui/`, with `.module.css`. Both use the labels and colors from
   `constants/taskStatus.js`.
-- [ ] T079 [US3] Build `KanbanBoard.jsx`, `KanbanColumn.jsx`, and `TaskCard.jsx` (with
+- [X] T079 [US3] Build `KanbanBoard.jsx`, `KanbanColumn.jsx`, and `TaskCard.jsx` (with
   `.module.css`) in `frontend/src/features/my-tasks/`:
   - three columns in `TASK_STATUSES` order, each with a header dot;
   - cards are `draggable` and show the title, the meeting title, and a `StatusSelect`;
   - columns handle `dragover`/`dragleave`/`drop`, with a drag-over highlight;
   - clicking a card body opens `/meetings/{meeting_id}` (research R12).
-- [ ] T080 [US3] Build `MyTasksPage.jsx` in `frontend/src/features/my-tasks/`:
+- [X] T080 [US3] Build `MyTasksPage.jsx` in `frontend/src/features/my-tasks/`:
   - load `listMyTasks()` with `useApiResource`;
   - make status changes optimistic: move the card and call `setTaskStatus`. On success, replace
     the card's data with the returned `TaskOut` (Principle II). On `ApiError`, restore the
@@ -555,10 +555,10 @@ rollback on failure (FR-023–FR-028).
     longer exists" and reload the board (spec Edge Cases: Stale view);
   - show loading and error states;
   - show the subtitle "Tasks assigned to <name>, across all meetings".
-- [ ] T081 [US3] Update `TaskRow.jsx` in `frontend/src/features/meetings/`:
+- [X] T081 [US3] Update `TaskRow.jsx` in `frontend/src/features/meetings/`:
   - render `StatusSelect` when `can_update_status` is true and `StatusChip` otherwise (FR-027);
   - status changes call `setTaskStatus` and then reload the meeting.
-- [ ] T082 [US3] Wire `MyTasksPage` into the `/my-tasks` route in `frontend/src/App.jsx`.
+- [X] T082 [US3] Wire `MyTasksPage` into the `/my-tasks` route in `frontend/src/App.jsx`.
 
 **Checkpoint**: The full BRD §19 loop works through the API (T072 passes) and in the UI.
 
@@ -575,7 +575,7 @@ meetings gets an empty state.
 
 ### Tests for User Story 4 ⚠️
 
-- [ ] T083 [P] [US4] Write API tests in `backend/tests/api/test_previous_meetings.py` for
+- [X] T083 [P] [US4] Write API tests in `backend/tests/api/test_previous_meetings.py` for
   `GET /api/meetings` with no range:
   - it returns only visible meetings;
   - it sorts by date descending, then `created_at` descending;
@@ -583,7 +583,7 @@ meetings gets an empty state.
   - `is_creator` is set correctly for the viewer.
 
   The `task_count` cases use US2's task endpoints (T065).
-- [ ] T084 [P] [US4] Write component tests in
+- [X] T084 [P] [US4] Write component tests in
   `frontend/src/features/previous-meetings/PreviousMeetingsPage.test.jsx`: rows render the
   title, formatted date, and "N tasks" (with the singular "1 task"); the empty state appears;
   clicking a row navigates to the meeting. Also, a meeting titled `<b>x</b>` must appear as
@@ -591,12 +591,12 @@ meetings gets an empty state.
 
 ### Implementation for User Story 4
 
-- [ ] T085 [P] [US4] Build `MeetingListItem.jsx` and its `.module.css` in
+- [X] T085 [P] [US4] Build `MeetingListItem.jsx` and its `.module.css` in
   `frontend/src/features/previous-meetings/`:
   - a day-number badge colored with `personColor(created_by)`;
   - the title, the long-format date, and the task count, using correct singular/plural;
   - the whole row is a link.
-- [ ] T086 [US4] Build `PreviousMeetingsPage.jsx` in `frontend/src/features/previous-meetings/`.
+- [X] T086 [US4] Build `PreviousMeetingsPage.jsx` in `frontend/src/features/previous-meetings/`.
   It calls `listMeetings()` with no range through `useApiResource`, renders loading, empty
   ("No meetings yet."), and error states, and is wired into the `/previous` route in
   `frontend/src/App.jsx`.
@@ -616,7 +616,7 @@ horizontal scrolling and without drag-and-drop (quickstart.md §5).
 
 ### Tests for User Story 5 ⚠️
 
-- [ ] T087 [P] [US5] Write accessibility tests in
+- [X] T087 [P] [US5] Write accessibility tests in
   `frontend/src/components/layout/AppShell.test.jsx`:
   - `BottomNav` and `NavLinks` render exactly three links with accessible names;
   - the active link has `aria-current="page"`;
@@ -624,26 +624,26 @@ horizontal scrolling and without drag-and-drop (quickstart.md §5).
 
 ### Implementation for User Story 5
 
-- [ ] T088 [P] [US5] Make the app shell responsive in `AppShell.module.css`,
+- [X] T088 [P] [US5] Make the app shell responsive in `AppShell.module.css`,
   `TopBar.module.css`, and `BottomNav.module.css` (in `frontend/src/components/layout/`). Under
   720 px:
   - hide the top-bar nav links;
   - show a fixed `BottomNav`, with safe-area padding and bottom padding on the content;
   - shrink the top-bar padding.
-- [ ] T089 [P] [US5] Make the calendar responsive in `DayCell.module.css` and
+- [X] T089 [P] [US5] Make the calendar responsive in `DayCell.module.css` and
   `MonthGrid.module.css` (in `frontend/src/features/calendar/`). Under 720 px:
   - compact cells show colored dots instead of pill text;
   - tapping a day with meetings opens `DayOverflowPopover`;
   - the grid never overflows horizontally.
-- [ ] T090 [P] [US5] Make the My Tasks board responsive in `KanbanBoard.module.css` and
+- [X] T090 [P] [US5] Make the My Tasks board responsive in `KanbanBoard.module.css` and
   `TaskCard.module.css` (in `frontend/src/features/my-tasks/`). Under 720 px, columns stack
   vertically, cards span the full width, and `StatusSelect` tap targets are at least 44 px.
-- [ ] T091 [P] [US5] Update `frontend/src/components/ui/Modal.module.css`,
+- [X] T091 [P] [US5] Update `frontend/src/components/ui/Modal.module.css`,
   `frontend/src/features/meetings/TaskForm.module.css`, and
   `frontend/src/features/meetings/TaskRow.module.css`. Under 720 px:
   - modals become full-width bottom sheets, scrollable within the viewport;
   - task rows and the add-task form wrap without overflow.
-- [ ] T092 [US5] Run the keyboard and focus pass across every screen in `frontend/src/`:
+- [X] T092 [US5] Run the keyboard and focus pass across every screen in `frontend/src/`:
   - visible focus rings;
   - Enter/Space activate calendar cells, pills, cards, and rows (use `button` or `a`
     semantics);
@@ -659,36 +659,36 @@ horizontal scrolling and without drag-and-drop (quickstart.md §5).
 
 **Purpose**: Seed data, contract conformance, concurrency, deployment, and the release gates
 
-- [ ] T093 [P] Implement `backend/app/store/seed.py`, which loads the mockup's three meetings and
+- [X] T093 [P] Implement `backend/app/store/seed.py`, which loads the mockup's three meetings and
   seven tasks through the services. Call it from `create_app()` in `backend/app/main.py` only
   when `SEED_DEMO_DATA` is true (research R16). Add a test in
   `backend/tests/unit/test_seed.py`.
-- [ ] T094 [P] Write a concurrency smoke test in `backend/tests/integration/test_concurrency.py`.
+- [X] T094 [P] Write a concurrency smoke test in `backend/tests/integration/test_concurrency.py`.
   50 threads create tasks in one meeting at the same time, and the test checks that there are 50
   tasks with 50 unique `T###` IDs and that `task_count` is 50 (research R6). Also time 200
   sequential `GET /api/meetings/{id}` and `GET /api/me/tasks` calls in-process, and assert that
   p95 is under 100 ms (plan Performance Goals).
-- [ ] T095 [P] Write a contract conformance test in
+- [X] T095 [P] Write a contract conformance test in
   `backend/tests/api/test_openapi_contract.py`. It asserts that `/openapi.json` exposes exactly
   the 10 method + path pairs listed in `contracts/rest-api.md`, and that every `/api/*`
   operation documents its error responses.
-- [ ] T096 [P] Create `render.yaml` at the repository root with:
+- [X] T096 [P] Create `render.yaml` at the repository root with:
   - one web service: `rootDir: backend`, the build and start commands from `quickstart.md` §6,
     and `healthCheckPath: /health`;
   - `numInstances: 1` and no autoscaling;
   - the environment variables `PYTHON_VERSION=3.12`, `CORS_ORIGINS` (sync: false),
     `CORS_ORIGIN_REGEX` (sync: false), and `SEED_DEMO_DATA=false`.
-- [ ] T097 [P] Write `README.md` at the repository root. It gives a project overview, the
+- [X] T097 [P] Write `README.md` at the repository root. It gives a project overview, the
   architecture in a paragraph, local run, test, and deploy steps (linking to
   `specs/001-meeting-action-tracker/quickstart.md`), the environment variable reference, and the
   statement that name-based identification is not security (Principle VII).
-- [ ] T098 Run the backend quality gates:
+- [X] T098 Run the backend quality gates:
   - `ruff check .` and `ruff format --check .` in `backend/`;
   - `pytest` in `backend/`, with every test passing, including
     `tests/e2e/test_brd_scenario.py`.
 
   Fix any failures.
-- [ ] T099 Run the frontend quality gates in `frontend/`: `npm run lint`, `npm run format:check`,
+- [X] T099 Run the frontend quality gates in `frontend/`: `npm run lint`, `npm run format:check`,
   `npm test -- --run`, and `npm run build`, all green. Fix any failures.
 - [ ] T100 Do the local manual validation in `quickstart.md`:
   - the §4 two-browser script (Sheba, Rahul, Priya) and the curl 403 check;

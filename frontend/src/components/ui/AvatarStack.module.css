@@ -1,0 +1,27 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.stack {
+  display: flex;
+}
+
+.stack > * + * {
+  margin-left: -8px;
+}
+
+.names {
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.none {
+  color: var(--ink-faint);
+  font-size: var(--text-sm);
+  margin: 14px 0 0;
+}

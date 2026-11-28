@@ -1,0 +1,61 @@
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  cursor: grab;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.card:active {
+  cursor: grabbing;
+}
+
+.dragging {
+  opacity: 0.4;
+}
+
+.open {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.title {
+  font-weight: 600;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.meeting {
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+}
+
+.open:hover .title {
+  color: var(--brand-dark);
+  text-decoration: underline;
+}
+
+/* Mobile: full-width cards; the status select is the primary control (US5). */
+@media (max-width: 720px) {
+  .card {
+    cursor: default;
+  }
+
+  .card > select {
+    width: 100%;
+  }
+}

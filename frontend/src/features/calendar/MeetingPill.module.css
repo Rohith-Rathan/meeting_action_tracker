@@ -1,0 +1,73 @@
+.pill {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: var(--brand-tint);
+  color: var(--brand-dark);
+}
+
+.label {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pill:hover {
+  filter: brightness(0.96);
+}
+
+.indigo {
+  background: var(--indigo-tint);
+  color: var(--indigo-dark);
+}
+
+.rose {
+  background: var(--rose-tint);
+  color: var(--rose-dark);
+}
+
+.gold {
+  background: var(--gold-tint);
+  color: var(--gold-dark);
+}
+
+/* Mobile: compact cells show coloured dots; tapping the day lists its meetings (US5). */
+@media (max-width: 720px) {
+  .pill {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    margin: 4px 3px 0 0;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .indigo {
+    background: var(--indigo);
+  }
+
+  .rose {
+    background: var(--rose);
+  }
+
+  .gold {
+    background: var(--gold);
+  }
+
+  .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+}

@@ -1,0 +1,51 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 30, 50, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 16px;
+}
+
+.dialog {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 30px;
+  max-height: 85vh;
+  overflow: auto;
+  width: 100%;
+}
+
+.md {
+  max-width: 460px;
+}
+
+.sm {
+  max-width: 380px;
+}
+
+.title {
+  font-size: 19px;
+  margin: 0 0 20px;
+}
+
+/* Mobile: full-width bottom sheet that scrolls within the viewport (US5). */
+@media (max-width: 720px) {
+  .overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .dialog,
+  .md,
+  .sm {
+    max-width: none;
+    border-radius: var(--radius) var(--radius) 0 0;
+    max-height: 92vh;
+    padding: 22px 18px calc(22px + env(safe-area-inset-bottom));
+  }
+}
